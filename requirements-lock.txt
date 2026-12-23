@@ -1,0 +1,5 @@
+numpy==2.5.5
+scipy==1.18.1
+pywin32==312; sys_platform == "win32"
+xlsxwriter==3.3.7
+pyOpenVBA==6.6.0
