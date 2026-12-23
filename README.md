@@ -44,7 +44,7 @@ The paper's application is a case study; this workbook applies its predefined cr
 
 For reproducibility, the code uses main-group FUCOM weights from mean expert ratings, fuzzy FUCOM local weights, GMIR conversion, equal-expert averaging of global weights, and MARCOS. The RHM mean uses its actual eight subattributes. Main weights are the exact mean-derived zero-inconsistency solution, with no intermediate comparison rounding, matching V2 Appendix A. Rating ties retain criterion order in the fuzzy optimization, whose optimum can be nonunique. SciPy HiGHS can choose a different optimal fuzzy solution from the paper's Gurobi run; there are no hardcoded baseline solutions.
 
-MARCOS uses x/ideal for a benefit and ideal/x for a cost, following V2 Equations 16-17. Original net electricity imports are transformed as raw imports minus their original minimum plus 1e-6. For other characteristics, zero values are replaced by 1e-6, following V2 Equation 1. The fuzzy model uses nonnegative lower/modal/upper weights, triangular ordering and GMIR normalization, without additional component upper bounds, as stated in Appendices B-E. Excluding characteristics rescales the global weights for site scoring; it does not rerun the expert hierarchy with a smaller criterion set. Scores and weights equal to 12 decimal places share a rank. All results are comparative to the sites included in that run.
+MARCOS uses x/ideal for a benefit and ideal/x for a cost, following Equations 16-17. Original net electricity imports are transformed as raw imports minus their original minimum plus 1e-6. For other characteristics, zero values are replaced by 1e-6, following Equation 1. The fuzzy model uses nonnegative lower/modal/upper weights, triangular ordering and GMIR normalization, without additional component upper bounds, as stated in Appendices B-E. Excluding characteristics rescales the global weights for site scoring; it does not rerun the expert hierarchy with a smaller criterion set. Scores and weights equal to 12 decimal places share a rank. All results are comparative to the sites included in that run.
 
 There are no separate group ranks, sensitivity analysis, industry-selected-site comparisons, charts, or technical calculation tabs.
 
@@ -84,6 +84,3 @@ Then run:
 
 The audit environment used Python 3.12 and Windows desktop Excel 16.0; see validation/test_environment.json for exact versions. The Excel audit uses temporary copies.
 
-## Before the public publication release
-
-Add your approved LICENSE and complete publication/CITATION.cff.template as CITATION.cff in the repository root. The software author's name, repository URL, license and DOI have not been invented. See publication/UPLOAD_GUIDE.md for GitHub/GitLab and DOI steps. Review the manuscript corrections identified in the separate audit report. If the paper promises reproducible case-study results, deposit the case-study data and final analysis scripts separately from this blank tool; these are not included here.
