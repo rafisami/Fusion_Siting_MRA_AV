@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this tool in research, please cite the software and associated paper."
+type: software
+title: "Generalized Fusion Siting Tool"
+version: "1.0.0"
+date-released: 2026-12-23
+
+authors:
+  - family-names: "Abdussami"
+    given-names: "Muhammad R."
+
+repository-code: "https://github.com/rafisami/Fusion_Siting_MRA_AV"
+license: MIT
+
+keywords:
+  - fusion energy
+  - site selection
+  - decision support
+  - F-FUCOM
+  - MARCOS
