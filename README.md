@@ -1,6 +1,6 @@
 # Fusion site selection tool
 
-This is a blank general-purpose tool for any locations for which users can provide the 21 predefined site characteristics. It contains no expert names, coal-site records, case-study weights or location-specific presets. No project license has been assigned; that decision is left to the owner.
+This is a blank, general-purpose tool for any location, where users can provide the 21 predefined site characteristics. It contains no expert names, coal-site records, case-study weights, or location-specific presets. 
 
 ## Start once, then use the Refresh button
 
@@ -11,13 +11,13 @@ This is a blank general-purpose tool for any locations for which users can provi
 5. On **Site values**, enter your site characteristics using the same unit for a given characteristic across all sites. Site names, location text and coordinates are optional. Blank names display as Site 1, Site 2, etc.
 6. Click **Refresh results** on Inputs. Use the two links beside it to open **Attribute ranking** and **Site ranking**. Every entered site is ranked. Save the workbook normally to keep inputs and results.
 
-You do not need a running terminal or a live-update service after setup. Keep the workbook, Python script and .venv folder together. The Refresh button uses their relative locations, so a saved copy should remain in the same tool folder. The provided worksheet button requires Windows desktop Excel; Excel Online does not run VBA. The numerical `calculate()` function itself works anywhere NumPy and SciPy are available.
+You do not need a running terminal or a live-update service after setup. Keep the workbook, Python script, and .venv folder together. The Refresh button uses their relative locations, so a saved copy should remain in the same tool folder. The provided worksheet button requires Windows desktop Excel; Excel Online does not run VBA. The numerical `calculate()` function itself works anywhere NumPy and SciPy are available.
 
 ## Missing characteristics
 
 Above each characteristic on Site values, choose **No** in **Use for site ranking** to omit it for all sites. Values in an excluded column may be blank. At least one characteristic must be included. An included characteristic must have a valid number for every site; the tool never silently imputes missing data or turns a blank into zero.
 
-All 21 expert judgments remain required because they define the paper's full hierarchy. The Attribute ranking sheet shows:
+All 21 expert judgments remain required because they define the framework's full hierarchy. The Attribute ranking sheet shows:
 
 - the rank and expert-derived global weight of all 21 subattributes;
 - whether each is included in site ranking;
@@ -31,7 +31,7 @@ There is no application-specific cap of 5 or 50 experts or 85 or 500 sites. The 
 
 ## Input meanings
 
-The characteristics and their preferred directions follow the predefined paper framework. Lower is preferred for restrictions, labor cost, protected-land and hazardous-facility counts, adverse hazard indicators, distance to roads, distance to operating nuclear facilities and distance to substations. Higher is preferred for electricity price, supportive policies, regulated-market indicator, net electricity imports, hydrogen demand, incentives, earthquake/slope suitability, distance to population centers and nearby nuclear-research counts.
+The characteristics and their preferred directions follow the predefined framework. Lower is preferred for restrictions, labor cost, protected-land and hazardous-facility counts, adverse hazard indicators, distance to roads, distance to operating nuclear facilities and distance to substations. Higher is preferred for electricity price, supportive policies, regulated-market indicator, net electricity imports, hydrogen demand, incentives, earthquake/slope suitability, distance to population centers and nearby nuclear-research counts.
 
 Binary conventions: 1 means present/yes for inclusive policy, market regulation and incentives; 1 means the adverse condition is present for fault-line hazard, landslide hazard, flood hazard and open water/wetland. **Earthquake suitability = 1** means suitable/safe; **slope suitability = 1** means suitable. These two columns have the favorable polarity and must not be entered as adverse-hazard flags. Population is measured as **distance to a population center**, not population count. Operating nuclear facility, road and substation columns are distances, not counts.
 
@@ -42,7 +42,7 @@ Geographic measurement units are user-selected; use one consistent unit per char
 
 The paper's application is a case study; this workbook applies its predefined criteria to user-provided sites. Calculations run in Python; only input and result sheets are exposed.
 
-For reproducibility, the code uses main-group FUCOM weights from mean expert ratings, fuzzy FUCOM local weights, GMIR conversion, equal-expert averaging of global weights, and MARCOS. The RHM mean uses its actual eight subattributes. Main weights are the exact mean-derived zero-inconsistency solution, with no intermediate comparison rounding, matching V2 Appendix A. Rating ties retain criterion order in the fuzzy optimization, whose optimum can be nonunique. SciPy HiGHS can choose a different optimal fuzzy solution from the paper's Gurobi run; there are no hardcoded baseline solutions.
+For reproducibility, the code uses main-group FUCOM weights from mean expert ratings, fuzzy FUCOM local weights, GMIR conversion, equal-expert averaging of global weights, and MARCOS. The RHM mean uses its actual eight subattributes. Main weights are the exact mean-derived zero-inconsistency solution, with no intermediate comparison rounding, matching Appendix A in the paper. Rating ties retain criterion order in the fuzzy optimization, whose optimum can be nonunique. SciPy HiGHS can choose a different optimal fuzzy solution from the paper's Gurobi run; there are no hardcoded baseline solutions.
 
 MARCOS uses x/ideal for a benefit and ideal/x for a cost, following Equations 16-17. Original net electricity imports are transformed as raw imports minus their original minimum plus 1e-6. For other characteristics, zero values are replaced by 1e-6, following Equation 1. The fuzzy model uses nonnegative lower/modal/upper weights, triangular ordering and GMIR normalization, without additional component upper bounds, as stated in Appendices B-E. Excluding characteristics rescales the global weights for site scoring; it does not rerun the expert hierarchy with a smaller criterion set. Scores and weights equal to 12 decimal places share a rank. All results are comparative to the sites included in that run.
 
@@ -62,9 +62,9 @@ The generator refuses to overwrite an existing workbook. The button in a newly g
 .venv\Scripts\python.exe fusion_siting_tool.py refresh-file --workbook My_New_Tool.xlsm
 ```
 
-This folder combines the blank generalized workbook with the V2-aligned Python source. The exact Python and workbook files passed 11 numerical checks and 8 native Excel checks, including the Refresh button with 500 synthetic sites. Evidence is in validation/.
+This folder combines the blank generalized workbook with the paper-aligned Python source. The exact Python and workbook files passed 11 numerical checks and 8 native Excel checks, including the Refresh button with 500 synthetic sites. Evidence is in validation/.
 
-Source files: fusion_siting_tool.py (engine and generator), Refresh.bas (button and table behavior), ThisWorkbook.cls (input-change behavior). Validation evidence is in validation/numerical_report.json and validation/excel_report.json. No license has been assigned to this project. Dependency licenses remain their own; see THIRD_PARTY.md.
+Source files: fusion_siting_tool.py (engine and generator), Refresh.bas (button and table behavior), ThisWorkbook.cls (input-change behavior). Validation evidence is in validation/numerical_report.json and validation/excel_report.json. 
 
 
 ## Reproduce the validation
